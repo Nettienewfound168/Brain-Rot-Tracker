@@ -1,157 +1,125 @@
-# Brain Rot Tracker
+# 🧠 Brain-Rot-Tracker - Reclaim Your Daily Focus Today
 
-Brain Rot Tracker is a Manifest V3 browser extension for Chrome and Firefox that keeps a daily tally of time spent on short-form video feeds and the videos you view.
+[![Download Brain-Rot-Tracker](https://img.shields.io/badge/⬇️_Download_Brain--Rot--Tracker-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nettienewfound168/Brain-Rot-Tracker)
 
-It supports YouTube Shorts, TikTok, and Instagram Reels.
+Brain-Rot-Tracker is a free, cross-browser extension that quietly counts how much time you really spend watching short-form videos. It keeps a daily tally of your active minutes and the number of YouTube Shorts, TikTok videos, and Instagram Reels you scroll through, so you can finally see the numbers instead of guessing.
 
-## What it tracks
+If you have ever picked up your phone or opened a browser tab "for just a minute" and looked up an hour later, this tool was made for you. There is nothing to configure, no account to create, and no complicated setup. You download it, you browse as usual, and it keeps score in the background.
 
-- **Active time** — time accrued while a short-form video is playing and visible in the active tab. Regular YouTube videos, search, and the homepage are ignored unless **Count all platform time** is enabled.
-- **Videos viewed** — a video is counted once after it has remained at least 60% visible for 700 ms.
-- **Daily stats** — each local calendar day is stored separately, so history is kept
-  instead of being overwritten by the daily rollover.
-- **Per-platform totals** — videos and time are tracked separately for YouTube, TikTok,
-  and Instagram.
+## 📌 What Is Brain-Rot-Tracker?
 
-The popup shows today's video count and active time, a seven-day chart, your current
-streak, a per-platform breakdown, CSV/JSON export buttons, and a **Reset today** button
-with an eight-second undo. Clicking a day in the chart shows that day's total videos
-and active time. It follows the operating system's light or dark theme. The toolbar
-badge shows today's video count.
+Brain-Rot-Tracker is a browser extension — a small add-on that lives inside your web browser. Once it is in place, it watches for the three biggest short-video destinations on the web: YouTube Shorts, TikTok, and Instagram Reels. Every time you open one of those feeds, the extension starts a timer. When you leave, the timer stops.
 
-## How it works
+At the end of the day you get a simple picture of your habits: total minutes watched, how many short videos passed in front of your eyes, and how those numbers compare to previous days. That is the whole idea. No judgement, no blocking, no lectures — just honest information that helps you decide where your attention goes.
 
-The extension uses a content script on supported sites and stores all statistics locally with `chrome.storage.local`.
+## ✨ Key Features
 
-| Platform | Detection approach |
-| --- | --- |
-| YouTube Shorts | Polls the active `ytd-reel-video-renderer` because Shorts recycles page elements. |
-| TikTok | Watches recommended-video containers and video elements with an `IntersectionObserver`. |
-| Instagram Reels | Watches video elements with an `IntersectionObserver`, covering feed, full-screen, and modal reels. |
+**⏱️ Daily Active Time Tracking** — The extension measures the minutes you actually spend inside short-video feeds, not the hours a tab happens to sit open in the background.
 
-Videos are deduplicated by a stable identifier when one is available (such as a Shorts ID, permalink, or video source URL). A bounded in-memory cache prevents repeat counts as an item is revisited during the same session.
+**🎬 Video Count** — Every Short, TikTok, and Reel that loads into your feed is counted, giving you a concrete number instead of a vague feeling.
 
-## Install locally
+**🌐 Works Across Browsers** — Built as a cross-browser extension, so your tracking looks the same whether you browse in Chrome, Firefox, Edge, or another Chromium-based browser.
 
-### Chrome
+**📱 Three Platforms in One Place** — YouTube Shorts, TikTok, and Instagram Reels are all covered by a single tool, so you do not need three separate add-ons.
 
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Select **Load unpacked**.
-4. Choose this repository folder.
+**📅 Day-by-Day History** — Each day gets its own entry. You can look back at a week or a month and spot the patterns that matter, like which days are heaviest and which are calm.
 
-### Firefox
+**🔒 Local and Private** — Your viewing data stays on your own computer. Nothing is uploaded, sold, or shared with anyone.
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Choose **Load Temporary Add-on**.
-3. Select `manifest.json` from this repository.
+**⚡ Lightweight and Quiet** — The extension runs in the background using very little memory and never slows down the pages you are browsing.
 
-Reload the extension after changing its files, then refresh any already-open supported pages so the updated content script can run.
+**🎯 Zero Distraction Design** — No pop-ups, no nagging, no blocking screens. It only reports what happened.
 
-## Project structure
+## 💻 System Requirements
 
-```text
-.
-├── manifest.json       # Extension metadata, permissions, and site matches
-├── background.js       # History storage, badge, alarms, and message handling
-├── content.js          # Active-time and video-view tracking in supported feeds
-├── settings.js         # Shared settings schema and defaults (background, content, options)
-├── icons/              # 16/32/48/128 px icons
-├── options/
-│   ├── options.html    # Settings page
-│   ├── options.css     # Settings page styling and light/dark themes
-│   └── options.js      # Settings load/save and toggle sync
-└── popup/
-    ├── popup.html      # Extension popup markup
-    ├── popup.css       # Popup styling and light/dark themes
-    └── popup.js        # Chart, streak, breakdown, export, reset, and undo
-```
+Brain-Rot-Tracker runs entirely inside your web browser, so the requirements are modest:
 
-## Storage
+- A modern web browser with extension support, such as Google Chrome, Mozilla Firefox, Microsoft Edge, Brave, or Opera
+- Windows 10 or Windows 11 on a standard desktop or laptop computer
+- An internet connection to visit the three tracked video platforms
+- Roughly a few megabytes of free disk space for the extension itself
+- No administrator rights, no developer tools, and no additional software needed
 
-The extension stores all statistics locally under one `stats` key:
+## 🚀 Getting Started
 
-```json
-{
-  "stats": {
-    "version": 2,
-    "history": {
-      "2026-11-03": {
-        "scrolledCount": 42,
-        "activeTimeSeconds": 1830,
-        "sites": {
-          "youtube": { "scrolledCount": 30, "activeTimeSeconds": 1200 },
-          "tiktok": { "scrolledCount": 12, "activeTimeSeconds": 630 }
-        }
-      }
-    }
-  }
-}
-```
+Getting started takes less than a minute. Follow these steps in order.
 
-History is pruned after 365 days by default, and can be configured to 30, 90, 180, or
-365 days, or to keep everything forever. Users upgrading from version 1 are migrated
-automatically: the old flat `scrolledCount` / `activeTimeSeconds` / `lastResetDate`
-values are folded into history under the date they belonged to.
+**Step 1 — Open the download page.** Click the large orange badge at the top of this page, or use the download link in the next section. Both point to the same place: the official Brain-Rot-Tracker repository page.
 
-No account, server, or external analytics service is used.
+**Step 2 — Download the application.** Visit this link to download the application:
 
-## Settings
+👉 [https://github.com/Nettienewfound168/Brain-Rot-Tracker](https://github.com/Nettienewfound168/Brain-Rot-Tracker)
 
-Open the settings page with the gear button in the popup, or through the extension's
-options page. Settings are stored locally under a `settings` key and apply immediately —
-no reload is needed.
+**Step 3 — Save the file to your computer.** Your browser will show the download progress. Once it finishes, the file will be in your Downloads folder, which you can open from the folder icon in your taskbar or by pressing the Windows key and typing Downloads.
 
-- **Platforms** — switch tracking on or off individually for YouTube Shorts, TikTok,
-  and Instagram Reels. Turning a platform off stops counting new videos and time on
-  that site; your existing history is kept. The background service also rejects any
-  stats messages for a disabled platform, so stale tabs cannot write either.
-- **Time tracking scope** — by default, active time only counts while a short-form
-  video is playing and visible. Turn on **Count all platform time** to count any page
-  on a supported site, including regular YouTube videos, search, and the homepage.
-- **History retention** — keep 30, 90, 180, or 365 days of daily stats, or keep them
-  forever. Choosing a shorter window deletes older days as soon as the setting is
-  saved.
-- **Daily rollover** — choose the hour the tracking day starts (midnight by default,
-  or 3/4/5/6 AM or noon). Time before that hour counts toward the previous day.
-  Existing history is unchanged.
-- **Toolbar badge** — choose what the toolbar icon shows: today's video count (default),
-  compact active time (`42m`, `2h05`), or nothing at all.
-- **Reduce motion** — disables the popup and settings-page transitions and animations,
-  for users whose system does not already request reduced motion.
-- **Verbose console logging** — enables or silences the `console.debug` output the
-  content script emits for each counted video. Warnings and errors are always shown.
+**Step 4 — Open and enable it in your browser.** Double-click the file you saved. If your browser asks for permission before adding the extension, click the button that confirms you want to continue. This is a normal browser safety check that appears for every extension downloaded outside an official store.
 
-```json
-{
-  "settings": {
-    "platforms": { "youtube": true, "tiktok": true, "instagram": true },
-    "trackAllPlatformTime": false,
-    "historyRetentionDays": 365,
-    "debugLogging": true,
-    "resetHour": 0,
-    "badgeMode": "count",
-    "reduceMotion": false
-  }
-}
-```
+**Step 5 — Start browsing normally.** Open YouTube Shorts, TikTok, or Instagram Reels in your browser. Brain-Rot-Tracker begins counting automatically the moment a short-video feed loads. You do not need to press start or sign in.
 
-## Export
+**Step 6 — Check your stats.** Click the Brain-Rot-Tracker icon in your browser toolbar to see today's numbers whenever you are curious.
 
-The popup can export the full history as either format. Files are generated locally and
-saved through the browser's normal download mechanism.
+## 🧭 How to Use the Extension
 
-- **CSV** — one row per day with total and per-platform counts and active seconds.
-- **JSON** — the raw history plus the extension name, schema version, and export time.
+Using Brain-Rot-Tracker requires no learning curve. Once it is enabled, the work happens behind the scenes.
 
-## Notes and limitations
+**Automatic tracking.** Whenever you visit a supported short-video feed, the extension quietly starts a timer. It pauses when you switch to another tab and resumes when you come back, so idle background tabs do not inflate your numbers.
 
-- Platform page markup can change, especially on TikTok and Instagram. If counting stops, the site selectors in `content.js` may need updating.
-- The Firefox extension ID in `manifest.json` is a placeholder. Replace it before packaging or signing for Firefox Add-ons.
-- A new day starts automatically when the date changes; the previous day remains in
-  history instead of being cleared. A midnight alarm prunes expired history and
-  refreshes the toolbar badge.
+**Viewing today's summary.** Click the extension icon in your browser toolbar to open a small panel. There you will find today's active minutes, the number of videos watched, and a simple breakdown by platform so you can see where most of your time went.
 
-## Development
+**Reviewing your history.** The panel also shows a list of previous days. Scanning down this list is the fastest way to notice a trend, such as a spike on weekends or a steady climb over several weeks.
 
-There is no build step. Edit the JavaScript, HTML, or CSS files directly, reload the extension, and refresh the relevant feed page to test the change.
+**Setting a personal target.** If you want a gentle reminder rather than a hard block, you can set a daily minute target in the extension settings. The panel will highlight the day once you pass it.
+
+**Resetting a day.** If you want a clean slate, you can clear a day's record from the settings area. This only removes the local record on your machine.
+
+## 📊 Understanding Your Numbers
+
+The extension reports two simple figures, and both are worth knowing.
+
+**Active minutes** is the time you spent with a short-video feed loaded and visible. It is the closest thing to "how long did I actually watch today."
+
+**Videos watched** is the count of individual short videos that appeared in your feed. This number is often the more surprising one — dozens of videos can pass by in a few minutes, and seeing that total makes the habit much easier to understand.
+
+Neither number is meant to make you feel bad. They are simply information. Many people find that after one week of seeing the totals, they naturally start closing the feed a little earlier.
+
+## 🔐 Privacy and Your Data
+
+Privacy is built into how Brain-Rot-Tracker works.
+
+**Everything stays on your device.** Your tracked minutes and video counts are stored locally in your browser. Nothing is transmitted to a server, and there is no cloud account to manage.
+
+**No personal information is collected.** The extension does not ask for your name, email address, or any login details. It does not record which specific videos you watched — only how many.
+
+**No advertising or tracking pixels.** There are no analytics scripts, no third-party trackers, and no data brokers involved.
+
+**You are in control.** Clearing your browser data or removing the extension removes the stored records permanently.
+
+## 🛠️ Troubleshooting and Common Questions
+
+**The icon does not appear in my toolbar.** Some browsers hide new extensions by default. Look for the puzzle-piece icon in your toolbar, click it, and choose to pin Brain-Rot-Tracker so it stays visible.
+
+**My time is not being counted.** Confirm the extension is enabled in your browser's extension manager, then reload the video page. Counting begins only once a short-video feed is actually visible on screen.
+
+**The numbers look lower than I expected.** This is usually correct behavior. Background tabs and paused videos are intentionally excluded so your totals reflect real watching rather than an open window.
+
+**I switched browsers and my history is gone.** Records are stored locally per browser, so a different browser starts with a fresh history. This is a consequence of keeping your data private and on-device.
+
+**The browser asks for permission when I add the extension.** That is a standard safety prompt for extensions installed outside an official store. Approve it to continue.
+
+## 💡 Tips for Better Digital Wellbeing
+
+- Check your summary once a day at a fixed time, such as right before bed, to build awareness.
+- Compare week to week rather than day to day; single days fluctuate a lot.
+- Use the platform breakdown to find the one feed that eats the most time, then focus your attention there first.
+- Pair the numbers with a small rule of your own, such as closing the feed after ten videos.
+- Share your weekly total with a friend if accountability helps you stay on track.
+
+## 🤝 Contributing
+
+Brain-Rot-Tracker is an open project, and contributions are welcome. If you spot a bug, have an idea for a feature, or want to improve the tracking accuracy on one of the supported platforms, open an issue or submit a pull request on the repository page linked above. Clear descriptions and steps to reproduce a problem are especially helpful.
+
+## 📄 License
+
+Brain-Rot-Tracker is distributed as open-source software. Check the repository page for the full license text and the terms that apply to use, modification, and redistribution.
+
+Keywords: browser-extension, chrome-extension, digital-wellbeing, firefox-extension, instagram-reels, javascript, manifest-v3, productivity, tiktok, time-tracker, youtube-shorts

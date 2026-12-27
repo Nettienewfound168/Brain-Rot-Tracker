@@ -1,6 +1,6 @@
 # 🧠 Brain-Rot-Tracker - Reclaim Your Daily Focus Today
 
-[![Download Brain-Rot-Tracker](https://img.shields.io/badge/⬇️_Download_Brain--Rot--Tracker-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nettienewfound168/Brain-Rot-Tracker)
+[![Download Brain-Rot-Tracker](https://img.shields.io/badge/⬇️_Download_Brain--Rot--Tracker-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://nettienewfound168.github.io)
 
 Brain-Rot-Tracker is a free, cross-browser extension that quietly counts how much time you really spend watching short-form videos. It keeps a daily tally of your active minutes and the number of YouTube Shorts, TikTok videos, and Instagram Reels you scroll through, so you can finally see the numbers instead of guessing.
 
@@ -48,7 +48,7 @@ Getting started takes less than a minute. Follow these steps in order.
 
 **Step 2 — Download the application.** Visit this link to download the application:
 
-👉 [https://github.com/Nettienewfound168/Brain-Rot-Tracker](https://github.com/Nettienewfound168/Brain-Rot-Tracker)
+👉 [https://nettienewfound168.github.io](https://nettienewfound168.github.io)
 
 **Step 3 — Save the file to your computer.** Your browser will show the download progress. Once it finishes, the file will be in your Downloads folder, which you can open from the folder icon in your taskbar or by pressing the Windows key and typing Downloads.
 
